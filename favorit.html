@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorit Saya</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://kit.fontawesome.com/a2d9d5c56f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header style="padding: 5px;">
+    <h1>💖 Tempat Wisata Favorit Saya</h1>
+    <button onclick="window.location.href='index.html'" class="btn-detail">⬅️ Kembali</button>
+  </header>
+
+  <main>
+    <div id="favoritContainer" class="card-container"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 Info Pariwisata Indonesia | Dibuat dengan ❤️ oleh Nadya</p>
+  </footer>
+
+  <script>
+    const favoritContainer = document.getElementById("favoritContainer");
+    let favoritList = JSON.parse(localStorage.getItem("favoritList")) || [];
+
+    function tampilkanFavorit() {
+      favoritContainer.innerHTML = "";
+      if (favoritList.length === 0) {
+        favoritContainer.innerHTML = "<p>Belum ada tempat wisata favorit 😢</p>";
+        return;
+      }
+      favoritList.forEach((w, index) => {
+        const card = document.createElement("div");
+        card.classList.add("card");
+        card.innerHTML = `
+          <img src="${w.gambar}" alt="${w.nama}">
+          <div class="card-content">
+            <h3>${w.nama}</h3>
+            <p>${w.kategori}</p>
+            <p><i class='fas fa-map-marker-alt'></i> ${w.lokasi}</p>
+            <p>${w.deskripsi}</p>
+          </div>
+          <div class="card-buttons">
+            <button class="btn-detail" onclick="lihatDetail(${index})">Detail</button>
+            <button class="btn-fav active" onclick="hapusFavorit(${index})">
+              <i class='fas fa-trash'></i> Hapus
+            </button>
+          </div>
+        `;
+        favoritContainer.appendChild(card);
+      });
+    }
+
+    function hapusFavorit(index) {
+      favoritList.splice(index, 1);
+      localStorage.setItem("favoritList", JSON.stringify(favoritList));
+      tampilkanFavorit();
+    }
+
+    function lihatDetail(index) {
+      localStorage.setItem("detailWisata", JSON.stringify(favoritList[index]));
+      window.location.href = "detail.html";
+    }
+
+    tampilkanFavorit();
+  </script>
+</body>
+</html>

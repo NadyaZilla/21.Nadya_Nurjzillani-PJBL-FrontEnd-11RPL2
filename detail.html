@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Wisata</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header style="padding: 5px;">
+    <h1>🌄 Detail Tempat Wisata</h1>
+  </header>
+
+  <main class="detail-container">
+    <div id="detailContent" class="detail-card"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 Info Pariwisata Bali | Dibuat dengan ❤️ oleh Nadya</p>
+  </footer>
+
+<script>
+  const data = JSON.parse(localStorage.getItem("detailWisata"));
+const container = document.getElementById("detailContent");
+
+if (data) {
+  const paragraf = data.detail
+        .split("\n\n") 
+        .map(p => `<p>${p}</p>`)
+        .join("");
+
+  container.innerHTML = `
+    <img src="${data.gambar}" alt="${data.nama}">
+    <div class="detail-info">
+      <h2>${data.nama}</h2>
+      <p><strong>Kategori:</strong> ${data.kategori}</p>
+      <p><strong>Lokasi:</strong> ${data.lokasi}</p>
+      ${paragraf}
+      <button onclick="window.history.back()" class="btn-detail">⬅️ Kembali</button>
+    </div>
+  `;
+} else {
+  container.innerHTML = "<p style='padding:20px;'>Data wisata tidak ditemukan.</p>";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Info Pariwisata Indonesia</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://kit.fontawesome.com/a2d9d5c56f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header>  
+    <section class="hero">
+      <div class="hero-content">
+        <p class="tagline">Natural beauty</p>
+        <h1>Discover the most engaging places in Bali</h1>
+        <button class="explore-btn" onclick="scrollToWisata()">Explore Now →</button>
+      </div>
+    </section> 
+  </header>
+
+  <main>
+       
+    <div class="top-bar">
+      <div class="top-left-buttons">
+        <a href="galeri.html" class="btn-galeri"><i class="fas fa-images"></i> Galeri</a>
+        <button id="favoritBtn" class="btn-favorit"><i class="fas fa-heart"></i> Favorit Saya</button>
+        <button class="btn-kontak" onclick="scrollToKontak()"><i class="fas fa-envelope"></i> Kontak</button>
+      </div>
+
+      <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Cari wisata...">
+      </div>
+      <div class="kategori-container">
+        <button class="kategori-btn active" data-kategori="Semua">Semua</button>
+        <button class="kategori-btn" data-kategori="Pantai">Pantai</button>
+        <button class="kategori-btn" data-kategori="Gunung">Gunung</button>
+        <button class="kategori-btn" data-kategori="Budaya">Budaya</button>
+        <button class="kategori-btn" data-kategori="Sejarah">Sejarah</button>
+      </div>
+    </div>
+
+    <div id="daftarSaranContainer" class="daftar-saran"></div>
+    <div id="wisataContainer" class="card-container"></div>
+    <section class="kontak-section">
+      <h2><i class="fas fa-envelope"></i> Kontak Kami</h2>
+      <p>Hubungi kami untuk informasi lebih lanjut atau kirimkan kritik dan saran agar kami bisa lebih baik lagi.</p>
+
+      <div class="kontak-container">
+        <div class="kontak-info">
+          <h3><i class="fas fa-map-marker-alt"></i> Alamat</h3>
+          <p>Jl. Mayor Jend. Sungkono No.34, Selabaya, Kec. Kalimanah, Kabupaten Purbalingga, Jawa Tengah 53371</p>
+
+          <h3><i class="fas fa-phone-alt"></i> Telepon</h3>
+          <p>+62 857-2855-3651</p>
+
+          <h3><i class="fas fa-envelope-open-text"></i> Email</h3>
+          <p>nadyanurjzillani@gmail.com</p>
+
+          <div class="sosial-icons">
+            <a href="https://www.instagram.com/_mrs_kozume_?igsh=MmVkNzRhaGVubDMw" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com/Apalah_org_ini?t=krt7kCOqRP0pzhEd34_UEA&s=09" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.tiktok.com/@rexa_k?_r=1&_t=ZS-91IXRRhI8KG" target="_blank"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <form class="form-saran" onsubmit="kirimSaran(event)">
+          <h3><i class="fas fa-comment-dots"></i> Kritik & Saran</h3>
+          <label for="nama">Nama</label>
+          <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
+
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis kritik atau saran di sini..." required></textarea>
+
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Info Pariwisata Bali | Dibuat dengan ❤️ oleh Nadya</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
